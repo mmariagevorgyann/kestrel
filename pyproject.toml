@@ -1,0 +1,24 @@
+[project]
+name = "kestrel"
+version = "1.0.0"
+description = "Backtest and paper trade crypto strategies with risk management"
+requires-python = ">=3.12"
+dependencies = ["pandas>=2.2", "numpy>=1.26"]
+
+[project.scripts]
+kestrel = "kestrel.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"kestrel/report.py" = ["E501"]  # HTML and CSS templates
